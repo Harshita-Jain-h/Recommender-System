@@ -73,21 +73,21 @@ Singular Value Decomposition (SVD) is used to decompose the user-item rating mat
 
 Create a virtual environment:
 
-python -m venv .venv
+- python -m venv .venv
 
 Activate it on Windows:
 
-.venv\Scripts\activate
+- .venv\Scripts\activate
 
 Install dependencies:
 
-pip install -r requirements.txt
+- pip install -r requirements.txt
 
 ## ▶️ How to Run
 
 Open the project folder in VS Code and run:
 
-streamlit run app/app.py
+- streamlit run app/app.py
 
 The application will be available at:localHost
 
