@@ -17,93 +17,90 @@ The project uses the MovieLens dataset and implements multiple recommendation te
 - Interactive Streamlit Dashboard
 
 ## ✨ Features
-
-### 1. Content-Based Filtering
-
-Recommends movies based on their characteristics and genres.
-
-The system uses TF-IDF Vectorization to convert movie information into numerical feature vectors and calculates similarity between movies.
-
-### 2. Collaborative Filtering
-
-Recommends movies based on the rating behavior of similar users.
-
-The system analyzes:
-
-- User ratings
-- Similar users
-- Rating patterns
-- Movies preferred by similar users
-
-### 3. SVD Matrix Factorization
-
-The system uses Singular Value Decomposition (SVD) to learn hidden relationships between users and movies.
-
-The rating matrix is approximately represented as:
-
-R ≈ U × Σ × Vᵀ
-
-Where:
-
-- R = User-Movie Rating Matrix
-- U = User Latent Feature Matrix
-- Σ = Singular Value Matrix
-- Vᵀ = Movie Latent Feature Matrix
-
-### 4. Cold-Start Handling
-
-The project handles situations where limited information is available.
-
-**New User:** Popular movies can be recommended when a user has no previous ratings.
-
-**Existing User:** Personalized recommendations can be generated using the user's rating history.
-
-**New Movie:** Content-based information can help recommend movies with limited rating information.
-
-### 5. Model Evaluation
-
-The system evaluates prediction performance using:
-
-- RMSE
-- MAE
-
-Lower values indicate smaller prediction errors on the evaluated test data.
-
-### 6. Model Persistence
-
-Trained model components are saved so that the recommendation system can reuse them without retraining every time.
-
-The project stores:
-
-- SVD prediction matrix
-- User IDs
-- Movie IDs
-- SVD U matrix
-- SVD Sigma matrix
-- SVD Vᵀ matrix
-
-### 7. Streamlit Dashboard
-
-The project includes an interactive web application developed using Streamlit.
-
-Users can interact with the recommendation system through a simple graphical interface.
+- 🎬 Movie Recommendation
+- 👤 User-Based Recommendations
+- 🎭 Content-Based Filtering
+- 👥 Collaborative Filtering
+- 🧠 SVD-Based Recommendation
+- 📊 RMSE and MAE Evaluation
+- ❄️ Cold-Start Handling
+- 📈 Recommendation Analysis
+- 🌐 Interactive Streamlit Dashboard
+- 📚 MovieLens Dataset Support
 
 ## 🛠️ Technologies Used
+- Python
+- Pandas
+- NumPy
+- Scikit-learn
+- SciPy
+- Streamlit
+- Matplotlib
+- Seaborn
+- Pickle
+- Machine Learning
 
-| Technology | Purpose |
-|------------|---------|
-| Python | Programming Language |
-| Pandas | Data Processing |
-| NumPy | Numerical Computation |
-| Scikit-learn | Machine Learning |
-| SciPy | Matrix Operations |
-| Streamlit | Web Application |
-| Jupyter Notebook | Data Analysis |
-| Pickle | Model Persistence |
-| MovieLens | Dataset |
+## 📊 Dataset
+
+The project uses the MovieLens ml-latest-small dataset.
+
+Dataset information:
+
+Movies       : 9,742
+Users        : 610
+Ratings      : 100,836
+Average Rating: 3.50
+
+The dataset contains movie information, genres, users, and ratings.
+
+## 🧠 Recommendation Techniques
+## 1. Content-Based Filtering
+
+Content-based filtering recommends movies based on their characteristics such as:
+
+- Movie genres
+- Movie similarity
+Previously preferred content
+## 2. Collaborative Filtering
+
+Collaborative filtering uses user-rating information to identify similarities between users and movies.
+
+## 3. SVD
+
+Singular Value Decomposition (SVD) is used to decompose the user-item rating matrix and predict missing movie ratings.
+
+## 📦 Installation
+
+Create a virtual environment:
+
+python -m venv .venv
+
+Activate it on Windows:
+
+.venv\Scripts\activate
+
+Install dependencies:
+
+pip install -r requirements.txt
+
+## ▶️ How to Run
+
+Open the project folder in VS Code and run:
+
+streamlit run app/app.py
+
+The application will be available at:localHost
+
+## 📈 Model Evaluation
+
+The recommendation models are evaluated using metrics such as:
+
+- RMSE (Root Mean Squared Error)
+- MAE (Mean Absolute Error)
+
+These metrics help determine how accurately the system predicts user ratings.
 
 ## 📂 Project Structure
-
 ```text
 RecommendationSystem/
 │
@@ -111,18 +108,12 @@ RecommendationSystem/
 │   └── app.py
 │
 ├── data/
-│   ├── raw/
-│   │   └── ml-latest-small/
-│   │       ├── movies.csv
-│   │       ├── ratings.csv
-│   │       ├── links.csv
-│   │       └── tags.csv
-│   │
-│   └── processed/
-│       ├── clean_movies.csv
-│       ├── clean_ratings.csv
-│       ├── train_ratings.csv
-│       └── test_ratings.csv
+│   ├── movies.csv
+│   ├── ratings.csv
+│   ├── clean_movies.csv
+│   ├── clean_ratings.csv
+│   ├── train_ratings.csv
+│   └── test_ratings.csv
 │
 ├── models/
 │   ├── svd_prediction_matrix.pkl
@@ -133,22 +124,26 @@ RecommendationSystem/
 │   └── svd_Vt.pkl
 │
 ├── notebooks/
-│   └── recommendation_analysis.ipynb
 │
 ├── src/
-│   ├── content_based.py
-│   ├── collaborative.py
-│   ├── data_loader.py
-│   ├── preprocessing.py
-│   ├── data_exploration.py
-│   ├── train_test_split.py
-│   ├── svd_model.py
-│   ├── evaluation.py
-│   ├── cold_start.py
-│   ├── recommender.py
-│   └── model_persistence.py
 │
-├── train.py
 ├── requirements.txt
 ├── README.md
 └── .gitignore
+```
+
+## 🎯 Project Objective
+
+The objective of this project is to build an intelligent movie recommendation system capable of recommending movies to users based on their preferences and historical rating information.
+
+## 🚀 Future Improvements
+- 🤖 Deep Learning Recommendation Models
+- 🎬 Larger Movie Dataset
+- 👤 Personalized User Profiles
+- ⭐ Real-Time Rating Updates
+- 🧠 Neural Collaborative Filtering
+- ☁️ Cloud Deployment
+- 📱 Mobile Application
+
+## 👨‍💻 Author
+- Harshita Jain
